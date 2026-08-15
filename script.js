@@ -1,4 +1,5 @@
 let buffer = [];
+let display = "";
 let num = "";
 let ans = null;
 
@@ -12,6 +13,8 @@ acButton.addEventListener("click", () => {
     ans = null;
     buffer = [];
     num = "";
+    display = "";
+    loadDisplay();
 })
 
 const numbers = document.querySelectorAll('.js-but-num');
@@ -20,6 +23,8 @@ numbers.forEach((number) => {
     number.addEventListener("click", () => {
         num += number.dataset.value;
         console.log(num);
+        display += num;
+        loadDisplay();
     });
 });
 
@@ -29,6 +34,8 @@ addButton.addEventListener("click", () => {
     buffer.push(num);
     buffer.push("+");
     num = "";
+    display += "+";
+    loadDisplay();
 });
 
 const subtractButton = document.querySelector('.js-but-sub');
@@ -37,6 +44,44 @@ subtractButton.addEventListener("click", () => {
     buffer.push(num);
     buffer.push("-");
     num = "";
+    display += "-";
+    loadDisplay();
+});
+
+const multiplyButton = document.querySelector('.js-but-mul');
+
+multiplyButton.addEventListener("click", () => {
+    /* if(num !== "")
+    {
+        buffer.push(num);
+    }
+    else
+    {
+        buffer.push("1");
+    } */
+    buffer.push(num);
+    buffer.push("*");
+    num = "";
+    display += "*";
+    loadDisplay();
+});
+
+const divisionButton = document.querySelector('.js-but-div');
+
+divisionButton.addEventListener("click", () => {
+    /* if(num !== "")
+    {
+        buffer.push(num);
+    }
+    else
+    {
+        buffer.push("1");
+    } */
+    buffer.push(num);
+    buffer.push("/");
+    num = "";
+    display += "/";
+    loadDisplay();
 });
 
 const equalButton = document.querySelector('.js-but-equal');
@@ -65,6 +110,16 @@ function solve()
             ans = Number(buffer[i - 1]) - Number(buffer[i + 1]);
             buffer[i + 1] = ans;
         }
+        else if(buffer[i] === "*")
+        {
+            ans = Number(buffer[i - 1]) * Number(buffer[i + 1]);
+            buffer[i + 1] = ans;
+        }
+        else if(buffer[i] === "/")
+        {
+            ans = Number(buffer[i - 1]) / Number(buffer[i + 1]);
+            buffer[i + 1] = ans;
+        }
     }
 }
 
@@ -72,4 +127,13 @@ function showResult()
 {
     console.log(ans);
     displayButton.innerHTML = ans;
+}
+
+function loadDisplay()
+{
+    displayButton.innerHTML = "";
+    for(let i = 0; i < display.length; i++)
+    {
+        displayButton.innerHTML += display[i];
+    }
 }
